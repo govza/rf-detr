@@ -564,7 +564,11 @@ class Model:
                 dets = outputs['pred_boxes']
                 labels = outputs['pred_logits']
                 masks = outputs['pred_masks']
-                print(f"PyTorch inference output shapes - Boxes: {dets.shape}, Labels: {labels.shape}, Masks: {masks.shape}")
+                if isinstance(masks, torch.Tensor):
+                    print(f"PyTorch inference output shapes - Boxes: {dets.shape}, Labels: {labels.shape}, Masks: {masks.shape}")
+                else:
+                    # Masks is a dict with spatial_features, query_features, bias
+                    print(f"PyTorch inference output shapes - Boxes: {dets.shape}, Labels: {labels.shape}, Masks: dict with keys {list(masks.keys())}")
             else:
                 outputs = model(input_tensors)
                 dets = outputs['pred_boxes']
