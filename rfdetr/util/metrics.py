@@ -165,6 +165,31 @@ class MetricsTensorBoardSink:
             if ema_ar50_90 is not None:
                 self.writer.add_scalar("Metrics/EMA/AR50_90", ema_ar50_90, epoch)
 
+        # Segmentation metrics (masks)
+        if 'test_coco_eval_masks' in values:
+            coco_eval = values['test_coco_eval_masks']
+            ap50_90 = safe_index(coco_eval, 0)
+            ap50 = safe_index(coco_eval, 1)
+            ar50_90 = safe_index(coco_eval, 8)
+            if ap50_90 is not None:
+                self.writer.add_scalar("Metrics/Base/Seg_AP50_90", ap50_90, epoch)
+            if ap50 is not None:
+                self.writer.add_scalar("Metrics/Base/Seg_AP50", ap50, epoch)
+            if ar50_90 is not None:
+                self.writer.add_scalar("Metrics/Base/Seg_AR50_90", ar50_90, epoch)
+
+        if 'ema_test_coco_eval_masks' in values:
+            ema_coco_eval = values['ema_test_coco_eval_masks']
+            ema_ap50_90 = safe_index(ema_coco_eval, 0)
+            ema_ap50 = safe_index(ema_coco_eval, 1)
+            ema_ar50_90 = safe_index(ema_coco_eval, 8)
+            if ema_ap50_90 is not None:
+                self.writer.add_scalar("Metrics/EMA/Seg_AP50_90", ema_ap50_90, epoch)
+            if ema_ap50 is not None:
+                self.writer.add_scalar("Metrics/EMA/Seg_AP50", ema_ap50, epoch)
+            if ema_ar50_90 is not None:
+                self.writer.add_scalar("Metrics/EMA/Seg_AR50_90", ema_ar50_90, epoch)
+
         self.writer.flush()
 
     def close(self):
@@ -233,6 +258,31 @@ class MetricsWandBSink:
                 log_dict["Metrics/EMA/AP50"] = ema_ap50
             if ema_ar50_90 is not None:
                 log_dict["Metrics/EMA/AR50_90"] = ema_ar50_90
+
+        # Segmentation metrics (masks)
+        if 'test_coco_eval_masks' in values:
+            coco_eval = values['test_coco_eval_masks']
+            ap50_90 = safe_index(coco_eval, 0)
+            ap50 = safe_index(coco_eval, 1)
+            ar50_90 = safe_index(coco_eval, 8)
+            if ap50_90 is not None:
+                log_dict["Metrics/Base/Seg_AP50_90"] = ap50_90
+            if ap50 is not None:
+                log_dict["Metrics/Base/Seg_AP50"] = ap50
+            if ar50_90 is not None:
+                log_dict["Metrics/Base/Seg_AR50_90"] = ar50_90
+
+        if 'ema_test_coco_eval_masks' in values:
+            ema_coco_eval = values['ema_test_coco_eval_masks']
+            ema_ap50_90 = safe_index(ema_coco_eval, 0)
+            ema_ap50 = safe_index(ema_coco_eval, 1)
+            ema_ar50_90 = safe_index(ema_coco_eval, 8)
+            if ema_ap50_90 is not None:
+                log_dict["Metrics/EMA/Seg_AP50_90"] = ema_ap50_90
+            if ema_ap50 is not None:
+                log_dict["Metrics/EMA/Seg_AP50"] = ema_ap50
+            if ema_ar50_90 is not None:
+                log_dict["Metrics/EMA/Seg_AR50_90"] = ema_ar50_90
 
         wandb.log(log_dict)
 
